@@ -1,108 +1,189 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بيبو الخطيب | BEBO MASR - قطع غيار المحمول</title>
-<link href="https://googleapis.com" rel="stylesheet">
+<title>BEBO MASR | بيبو الخطيب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-body{background:#000;color:#fff;line-height:1.6}
-header{background:#090d0a;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #182b1b;position:sticky;top:0;z-index:99}
-.logo{font-size:1.15rem;font-weight:900}
-.logo span{font-family:'Orbitron',sans-serif;color:#39ff14;font-size:0.85rem;display:block;letter-spacing:2px;text-shadow:0 0 8px rgba(57,255,20,0.6)}
-.hero{text-align:center;padding:24px 16px 18px;background:#000;overflow:hidden}
-.ar-logo{max-width:250px;width:70%;height:auto;margin:0 auto -82px;display:block;mix-blend-mode:lighten;position:relative;z-index:2;pointer-events:none}
-.custom-logo{max-width:310px;width:80%;height:auto;margin:0 auto -32px;display:block;mix-blend-mode:lighten;position:relative;z-index:1;pointer-events:none}
-.search-wrap{max-width:580px;margin:12px auto 0;position:relative;z-index:3}
-.search-wrap input{width:100%;padding:12px 18px;border-radius:14px;border:1px solid #234228;background:#0c120d;color:#fff;font-size:0.95rem;outline:none}
-.search-wrap input:focus{border-color:#39ff14;box-shadow:0 0 12px rgba(57,255,20,0.25)}
-.brands-wrap{max-width:1050px;margin:0 auto;padding:14px 16px 5px}
-.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:9px}
-.brand-btn{background:linear-gradient(145deg,#0f1a11,#070b08);border:1.5px solid #1e3d23;color:#fff;padding:9px 4px;border-radius:14px;cursor:pointer;text-align:center;transition:0.25s;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70px}
-.brand-btn.active,.brand-btn:hover{border-color:#39ff14;background:rgba(57,255,20,0.14);box-shadow:0 0 15px rgba(57,255,20,0.3);transform:translateY(-2px)}
-.brand-btn b{display:block;font-family:'Orbitron',sans-serif;font-size:0.74rem;color:#39ff14;margin-bottom:2px;letter-spacing:0.5px}
-.brand-btn span{font-size:0.72rem;color:#cfd6d0;font-weight:700}
-.quick-cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
-.q-cat{background:#0f1c12;border:1px solid #2a5933;color:#39ff14;padding:6px 13px;border-radius:20px;font-size:0.8rem;font-weight:800;cursor:pointer;transition:0.2s}
-.q-cat.active,.q-cat:hover{background:#39ff14;color:#000}
-.section{padding:18px 16px;max-width:1050px;margin:0 auto}
-.sec-title{font-size:1.25rem;font-weight:900;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.card{background:#0c120d;border-radius:16px;border:1px solid #1a2e1d;overflow:hidden;display:flex;flex-direction:column}
-.svg-box{height:85px;background:radial-gradient(circle,#132917,#080c09);display:flex;align-items:center;justify-content:center;border-bottom:1px solid #1a2e1d}
-.svg-box svg{width:54px;height:54px;filter:drop-shadow(0 4px 10px rgba(57,255,20,0.35))}
-.info{padding:12px;flex-grow:1;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
-.tag{color:#39ff14;font-size:0.72rem;font-weight:700}
-.info h3{font-size:1.02rem;margin:2px 0 4px;font-weight:900}
-.info p{color:#9ea8a0;font-size:0.8rem;margin-bottom:10px}
-.btn-sm{display:block;padding:9px;width:100%;border-radius:10px;background:linear-gradient(135deg,#00b140,#39ff14);color:#000;border:none;font-weight:900;cursor:pointer;font-size:0.9rem;text-decoration:none}
-.box{background:#0c120d;padding:20px;border-radius:18px;border:1.5px solid #00e640;max-width:580px;margin:0 auto 24px;box-shadow:0 0 20px rgba(0,230,64,0.15)}
-.fg{margin-bottom:12px;text-align:right}
-.fg label{display:block;margin-bottom:4px;font-size:0.86rem;color:#b8c2ba;font-weight:700}
-.fg input,.fg select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid #223826;background:#050705;color:#fff;font-size:0.95rem;outline:none}
-.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.pay-card{background:#070b08;border:1px solid #1e3b23;border-radius:12px;padding:10px;text-align:center}
-.pay-card span{display:block;font-size:0.76rem;color:#9ea8a0;margin-bottom:2px}
-.pay-card b{display:block;color:#39ff14;font-size:0.98rem;letter-spacing:0.5px;margin-bottom:6px}
-.copy-btn{background:#152b19;color:#39ff14;border:1px solid #39ff14;padding:4px 10px;border-radius:7px;font-size:0.76rem;font-weight:800;cursor:pointer;width:100%}
-.ship-badge{background:rgba(57,255,20,0.1);border:1px dashed #39ff14;padding:9px 12px;border-radius:10px;margin-bottom:12px;font-size:0.86rem;color:#39ff14;font-weight:800;text-align:center}
-.warn{background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.4);color:#ffd54f;padding:9px 12px;border-radius:10px;font-size:0.82rem;margin-bottom:14px;font-weight:700;text-align:center}
-.btn-green{display:block;width:100%;padding:13px;border-radius:12px;text-decoration:none;font-weight:900;text-align:center;background:linear-gradient(135deg,#00b140,#39ff14);color:#000;font-size:1.05rem;box-shadow:0 4px 18px rgba(57,255,20,0.35)}
-.tt-banner{background:linear-gradient(180deg,#0c150e,#050806);border:1.5px solid #39ff14;border-radius:20px;padding:24px 18px;max-width:580px;margin:0 auto 20px;text-align:center;box-shadow:0 0 25px rgba(57,255,20,0.18)}
-.tt-icon-box{width:74px;height:74px;margin:0 auto 14px;border-radius:18px;background:#0a0f0b;border:2px solid #39ff14;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(57,255,20,0.35)}
-.tt-icon-box svg{width:40px;height:40px}
-.tt-banner h3{font-size:1.25rem;font-weight:900;color:#fff;margin-bottom:8px}
-.tt-banner p{color:#cfd6d0;font-size:0.9rem;line-height:1.7;margin-bottom:16px}
-.tt-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#00b140,#39ff14);color:#000;padding:11px 24px;border-radius:14px;text-decoration:none;font-weight:900;font-size:0.95rem}
-.wa-float{position:fixed;bottom:18px;left:18px;background:linear-gradient(135deg,#00b140,#39ff14);color:#000;padding:11px 18px;border-radius:50px;text-decoration:none;font-weight:900;box-shadow:0 4px 18px rgba(57,255,20,0.45);z-index:999;font-size:0.9rem}
-footer{background:#090d0a;text-align:center;padding:25px 16px;margin-top:30px;border-top:1px solid #182b1b;color:#9ea8a0;font-size:0.84rem}
+:root{--bg:#070907;--panel:#101811;--green:#39f477;--line:#293a2e;--muted:#a4b0a7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,sans-serif;background:radial-gradient(ellipse at top, #14251a,var(--bg) 45%);color:#f5f8f5;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,calc(100% - 28px));margin:auto}
+header{position:sticky;top:0;background:#080d09ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;font-size:18px}.brand small{display:block;color:var(--green);font:700 11px Orbitron;letter-spacing:2px}
+.mark{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--green);border-radius:13px;color:var(--green);margin-left:8px}
+.btn{display:inline-block;padding:9px 15px;border-radius:12px;background:var(--green);color:#071109;font-weight:900;font-size:13px}
+.hero{text-align:center;padding:35px 0 25px}
+.logos{display:flex;flex-direction:column;align-items:center}
+.logos img{object-fit:contain;mix-blend-mode:screen}
+.logo-ar{width:min(240px,70vw);max-height:145px;margin-bottom:-35px;z-index:1}
+.logo-en{width:min(310px,85vw);max-height:160px}
+h1{font-size:clamp(23px,4vw,34px);margin:10px 0}
+.green{color:var(--green)}
+.muted{color:var(--muted)}
+.search{max-width:620px;margin:20px auto}
+input{width:100%;padding:16px;border-radius:14px;background:#101811;border:1px solid var(--line);color:white;font:inherit;outline:none}
+input:focus{border-color:var(--green)}
+section{padding:22px 0}
+.section-title{font-size:22px;font-weight:900;margin-bottom:15px}
+.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.brand-btn,.filter-btn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:15px;padding:12px 7px;font:700 13px Cairo;cursor:pointer}
+.brand-btn{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;min-height:85px}
+.brand-btn b{font:800 16px Orbitron;color:var(--green)}
+.brand-btn.active,.filter-btn.active{background:var(--green);color:#061009;border-color:var(--green)}
+.brand-btn.active b{color:#061009}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.filter-btn{border-radius:30px;padding:8px 15px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,#142018,#0b100c);border-radius:17px;overflow:hidden}
+.visual{height:115px;display:grid;place-items:center;background:#0d160f;border-bottom:1px solid var(--line);font-size:45px;color:var(--green)}
+.info{padding:13px}
+.tag{color:var(--green);font-size:11px;font-weight:900}
+.info h3{font-size:16px;margin:3px 0}
+.info p{font-size:12px;color:var(--muted);margin-bottom:12px}
+.order{display:block;text-align:center;background:var(--green);color:#071109;padding:8px;border-radius:10px;font-weight:900;font-size:13px}
+.empty{display:none;text-align:center;padding:25px;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.panel p{color:var(--muted);font-size:14px;margin:7px 0}
+.phone{font:800 19px Orbitron;color:var(--green);direction:ltr;display:inline-block}
+footer{text-align:center;padding:25px 0 85px;border-top:1px solid var(--line);margin-top:30px;color:var(--muted);font-size:13px}
+.float{position:fixed;bottom:17px;left:17px;background:#20d66b;color:#041008;border-radius:30px;padding:12px 18px;font-weight:900;z-index:20;box-shadow:0 5px 25px #20d66b55}
+@media(max-width:800px){.brands{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.brands{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<header><nav class="container">
+<div><span class="mark">BM</span><span class="brand">بيبو الخطيب<small>BEBO MASR</small></span></div>
+<a class="btn" href="https://wa.me/201007676207">واتساب</a>
+</nav></header>
 
-<header>
-  <div class="logo">بيبو الخطيب<span>BEBO MASR</span></div>
-  <a href="https://tiktok.com" target="_blank" style="border:1px solid #39ff14;color:#39ff14;padding:6px 12px;border-radius:9px;text-decoration:none;font-size:0.8rem;font-weight:800">تيك توك الرسمي</a>
-</header>
-
-<section class="hero">
-  <img src="1796435378853447.png" alt="بيبو الخطيب" class="ar-logo">
-  <img src="1796434523027056.png" alt="BEBO MASR" class="custom-logo">
-  <div class="search-wrap">
-    <input type="text" id="q" onkeyup="flt()" placeholder="🔍 ابحث باسم موبايلك أو القطعة...">
-  </div>
-</section>
-
-<div class="brands-wrap">
-  <div class="brands">
-    <button type="button" class="brand-btn active" onclick="setB('all',this)"><b>ALL</b><span>كل الشركات</span></button>
-    <button type="button" class="brand-btn" onclick="setB('samsung',this)"><b>SAMSUNG</b><span>سامسونج</span></button>
-    <button type="button" class="brand-btn" onclick="setB('iphone',this)"><b>iPHONE</b><span>آيفون</span></button>
-    <button type="button" class="brand-btn" onclick="setB('infinix',this)"><b>INFINIX</b><span>إنفينيكس</span></button>
-    <button type="button" class="brand-btn" onclick="setB('xiaomi',this)"><b>XIAOMI</b><span>شاومي</span></button>
-    <button type="button" class="brand-btn" onclick="setB('realme',this)"><b>REALME</b><span>ريلمي</span></button>
-    <button type="button" class="brand-btn" onclick="setB('oneplus',this)"><b>ONEPLUS</b><span>وان بلس</span></button>
-    <button type="button" class="brand-btn" onclick="setB('vivo',this)"><b>VIVO</b><span>فيفو</span></button>
-    <button type="button" class="brand-btn" onclick="setB('blackview',this)"><b>BLACKVIEW</b><span>بلاك فيو</span></button>
-    <button type="button" class="brand-btn" onclick="setB('benco',this)"><b>BENCO</b><span>بينكو</span></button>
-    <button type="button" class="brand-btn" onclick="setB('hmd',this)"><b>HMD</b><span>إتش إم دي</span></button>
-    <button type="button" class="brand-btn" onclick="setB('itel',this)"><b>ITEL</b><span>آيتل</span></button>
-    <button type="button" class="brand-btn" onclick="setB('rare',this)"><b>CHINA</b><span>نوادر الصين</span></button>
-  </div>
+<main>
+<div class="hero container">
+<div class="logos">
+<img class="logo-ar" src="1796435378853447.png" alt="شعار بيبو الخطيب">
+<img class="logo-en" src="1796434523027056.png" alt="BEBO MASR">
+</div>
+<h1>قطع غيار المحمول <span class="green">بخبرة وثقة</span></h1>
+<p class="muted">شاشات • بطاريات • فلاتات • هاوسينج وقطع غيار</p>
+<div class="search"><input id="search" placeholder="ابحث عن موديل أو قطعة غيار..."></div>
 </div>
 
-<section class="section">
-  <div class="sec-title"><span>قطع غيار أصلية</span><span style="font-size:0.8rem;color:#39ff14">اختر واطلب فوراً</span></div>
-  
-  <div class="quick-cats">
-    <button type="button" class="q-cat active" onclick="setCat('all',this)">الكل</button>
-    <button type="button" class="q-cat" onclick="setCat('screen',this)">📱 شاشة أصلية</button>
-    <button type="button" class="q-cat" onclick="setCat('battery',this)">🔋 بطارية أصلية</button>
-    <button type="button" class="q-cat" onclick="setCat('housing',this)">🛡️ هاوسينج وضهر</button>
-    <button type="button" class="q-cat" onclick="setCat('flex',this)">🔌 فلاتة شحن وموصلة</button>
-  </div>
+<section class="container">
+<h2 class="section-title">اختر الشركة</h2>
+<div class="brands" id="brands">
+<button class="brand-btn active" data-brand="all"><b>ALL</b>كل الشركات</button>
+<button class="brand-btn" data-brand="samsung"><b>S</b>سامسونج</button>
+<button class="brand-btn" data-brand="iphone"><b>iP</b>آيفون</button>
+<button class="brand-btn" data-brand="infinix"><b>IFX</b>إنفينيكس</button>
+<button class="brand-btn" data-brand="xiaomi"><b>Mi</b>شاومي</button>
+<button class="brand-btn" data-brand="realme"><b>R</b>ريلمي</button>
+<button class="brand-btn" data-brand="oneplus"><b>1+</b>وان بلس</button>
+<button class="brand-btn" data-brand="vivo"><b>V</b>فيفو</button>
+<button class="brand-btn" data-brand="blackview"><b>BV</b>بلاك فيو</button>
+<button class="brand-btn" data-brand="benco"><b>B</b>بينكو</button>
+<button class="brand-btn" data-brand="hmd"><b>HMD</b>إتش إم دي</button>
+<button class="brand-btn" data-brand="itel"><b>IT</b>آيتل</button>
+<button class="brand-btn" data-brand="rare"><b>CN</b>نوادر الصين</button>
+</div>
+</section>
 
-  <div class="grid" id="cards">
-    
-    <div class="card" data-cat="screen" data-b="samsung iphone infinix xiaomi realme oneplus vivo blackview benco hmd itel rare">
+<section class="container">
+<h2 class="section-title">تصفح قطع الغيار</h2>
+<div class="filters">
+<button class="filter-btn active" data-cat="all">كل القطع</button>
+<button class="filter-btn" data-cat="screen">الشاشات</button>
+<button class="filter-btn" data-cat="battery">البطاريات</button>
+<button class="filter-btn" data-cat="housing">الهاوسينج والظهر</button>
+<button class="filter-btn" data-cat="flex">الفلاتات والموصلات</button>
+</div>
+<div class="products" id="products">
+<article class="card" data-cat="screen" data-brands="samsung iphone infinix xiaomi realme oneplus vivo blackview benco hmd itel rare" data-search="شاشة شاشات lcd display">
+<div class="visual">▣</div><div class="info"><span class="tag">SCREENS</span><h3>شاشات المحمول</h3><p>اسأل عن الشاشة المناسبة لموديل جهازك.</p><a class="order" data-product="شاشة موبايل">اطلب عبر واتساب</a></div>
+</article>
+<article class="card" data-cat="battery" data-brands="samsung iphone infinix xiaomi realme oneplus vivo blackview benco hmd itel rare" data-search="بطارية بطاريات battery">
+<div class="visual">▰</div><div class="info"><span class="tag">BATTERIES</span><h3>بطاريات المحمول</h3><p>خيارات متعددة حسب الموديل والمواصفات.</p><a class="order" data-product="بطارية موبايل">اطلب عبر واتساب</a></div>
+</article>
+<article class="card" data-cat="housing" data-brands="samsung iphone infinix xiaomi realme oneplus vivo blackview benco hmd itel rare" data-search="هاوسينج ظهر فريم housing">
+<div class="visual">▤</div><div class="info"><span class="tag">HOUSING</span><h3>هاوسينج وظهر</h3><p>إطارات وظهور لموديلات مختلفة.</p><a class="order" data-product="هاوسينج أو ظهر">اطلب عبر واتساب</a></div>
+</article>
+<article class="card" data-cat="flex" data-brands="samsung iphone infinix xiaomi realme oneplus vivo blackview benco hmd itel rare" data-search="فلاتة فلاتات شحن موصلة flex">
+<div class="visual">⌁</div><div class="info"><span class="tag">FLEX & CONNECTORS</span><h3>فلاتات وموصلات</h3><p>فلاتة شحن وموصلات وقطع توصيل.</p><a class="order" data-product="فلاتة أو موصلة">اطلب عبر واتساب</a></div>
+</article>
+<article class="card" data-cat="screen" data-brands="samsung iphone infinix xiaomi realme oneplus vivo blackview benco hmd itel rare" data-search="شاشة اصلية توكيل oled incell amoled">
+<div class="visual">▣</div><div class="info"><span class="tag">DISPLAY OPTIONS</span><h3>شاشات أصلية وتوكيل</h3><p>استفسر عن نوع الشاشة والإطار والضمان.</p><a class="order" data-product="شاشة أصلية أو توكيل">اسأل عن التوفر</a></div>
+</article>
+<article class="card" data-cat="battery" data-brands="iphone samsung xiaomi infinix realme" data-search="بطارية ايفون قطعة مستعملة جديدة">
+<div class="visual">▰</div><div class="info"><span class="tag">BATTERY OPTIONS</span><h3>بطاريات آيفون وأندرويد</h3><p>اسأل عن الموديل والقراءة المتاحة.</p><a class="order" data-product="بطارية آيفون أو أندرويد">اسأل عن التوفر</a></div>
+</article>
+<article class="card" data-cat="housing" data-brands="iphone samsung xiaomi infinix realme oneplus vivo" data-search="ضهر ايفون زجاج خلفي back glass">
+<div class="visual">▤</div><div class="info"><span class="tag">BACK GLASS</span><h3>ظهر وزجاج خلفي</h3><p>حدد موديل الجهاز واللون المطلوب.</p><a class="order" data-product="ظهر أو زجاج خلفي">اطلب عبر واتساب</a></div>
+</article>
+<article class="card" data-cat="flex" data-brands="samsung iphone infinix xiaomi realme oneplus vivo blackview rare" data-search="قطع غيار نادرة صيانة بوردة كاميرا">
+<div class="visual">⌘</div><div class="info"><span class="tag">RARE PARTS</span><h3>نوادر قطع الغيار</h3><p>اسألنا عن القطع غير المتوفرة محلياً.</p><a class="order" data-product="قطعة غيار نادرة">ابعت استفسارك</a></div>
+</article>
+</div>
+<div class="empty" id="empty">مفيش نتائج مطابقة. جرّب كلمة تانية.</div>
+</section>
+
+<section class="container" id="contact">
+<h2 class="section-title">تواصل مع بيبو مصر</h2>
+<div class="contact-grid">
+<div class="panel">
+<h3>بيبو الخطيب لقطع غيار المحمول</h3>
+<p>القاهرة - حلوان - بجوار سنترال حلوان WE - شارع منصور على محمود خاطر.</p>
+<p>مواعيد العمل: يومياً من 12 ظهراً حتى 12 منتصف الليل.</p>
+<p>هاتف وواتساب:</p>
+<a class="phone" href="tel:+201007676207">+20 100 767 6207</a>
+<p><a class="btn" href="https://maps.google.com/?q=29.846399,31.333500">موقع المحل على الخريطة</a></p>
+</div>
+<div class="panel">
+<h3>تابعنا على تيك توك</h3>
+<p>فيديوهات قطع الغيار والشاشات والبطاريات والمنتجات الجديدة.</p>
+<a class="btn" href="https://www.tiktok.com/@pepoahmed" target="_blank">زيارة حساب تيك توك</a>
+</div>
+</div>
+</section>
+</main>
+<footer>© <span id="year"></span> <span class="green">BEBO MASR</span> - بيبو الخطيب. جميع الحقوق محفوظة.</footer>
+<a class="float" href="https://wa.me/201007676207">تواصل واتساب</a>
+
+<script>
+const phone="201007676207";
+let brand="all",cat="all";
+const cards=[...document.querySelectorAll(".card")];
+const search=document.getElementById("search");
+function filter(){
+ let term=search.value.trim().toLowerCase(),count=0;
+ cards.forEach(card=>{
+  let okBrand=brand==="all"||card.dataset.brands.split(" ").includes(brand);
+  let okCat=cat==="all"||card.dataset.cat===cat;
+  let okText=!term||(card.innerText+" "+card.dataset.search).toLowerCase().includes(term);
+  card.style.display=okBrand&&okCat&&okText?"flex":"none";
+  if(card.style.display!=="none")count++;
+ });
+ document.getElementById("empty").style.display=count?"none":"block";
+}
+document.querySelectorAll(".brand-btn").forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll(".brand-btn").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");brand=btn.dataset.brand;filter();
+});
+document.querySelectorAll(".filter-btn").forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");cat=btn.dataset.cat;filter();
+});
+search.addEventListener("input",filter);
+document.querySelectorAll("[data-product]").forEach(link=>{
+ let msg="السلام عليكم، أريد الاستفسار عن "+link.dataset.product+" من بيبو مصر. برجاء توضيح الموديلات المتاحة والسعر.";
+ link.href="https://wa.me/"+phone+"?text="+encodeURIComponent(msg);
+ link.target="_blank";link.rel="noopener";
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
