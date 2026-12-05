@@ -101,7 +101,7 @@ footer{background:#0f1410;text-align:center;padding:30px 20px;margin-top:45px;bo
     <div class="fg"><label>نوع وموديل الموبايل</label><input type="text" id="m" oninput="upd()" placeholder="مثال: Infinix GT 20 Pro أو iPhone 14 Pro Max"></div>
     <div class="fg"><label>القطعة المطلوبة</label><select id="p" onchange="upd()"><option>شاشة أصلية</option><option>بطارية</option><option>فلاتة شحن / سوكت</option><option>باغة / ظهر / شاسيه</option><option>قطعة نادرة (استيراد خاص)</option><option>أخرى</option></select></div>
     <div class="fg"><label>نوع الطلب</label><select id="c" onchange="upd()"><option>عميل فردي (قطاعي)</option><option>فني صيانة / محل (جملة)</option></select></div>
-    <a id="waBtn" href="https://wa.me" target="_top" class="btn btn-green" style="width:100%;font-size:1.1rem">إرسال الطلب على واتساب 💬</a>
+    <a id="waBtn" href="whatsapp://send?phone=201007676207&text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D9%8A%D8%A8%D9%88%20%D8%A7%D9%84%D8%AE%D8%B7%D9%8A%D8%A8%20%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%82%D8%B7%D8%B9%D8%A9%20%D8%BA%D9%8A%D8%A7%D8%B1" class="btn btn-green" style="width:100%;font-size:1.1rem">إرسال الطلب على واتساب 💬</a>
   </div>
 </section>
 
@@ -111,7 +111,7 @@ footer{background:#0f1410;text-align:center;padding:30px 20px;margin-top:45px;bo
   <p style="margin-top:12px;font-size:0.8rem">جميع الحقوق محفوظة © بيبو الخطيب - <span style="font-family:'Orbitron',sans-serif;color:#82bc00">BEBO MASR</span></p>
 </footer>
 
-<a href="https://wa.me" target="_top" class="wa-float">واتساب مباشر 💬</a>
+<a href="whatsapp://send?phone=201007676207" class="wa-float">واتساب مباشر 💬</a>
 
 <script>
 function upd(){
@@ -119,7 +119,7 @@ function upd(){
   var p=document.getElementById("p").value;
   var c=document.getElementById("c").value;
   var t="السلام عليكم بيبو الخطيب (BEBO MASR)، محتاج استفسر عن قطعة غيار:\n📱 الموديل: "+m+"\n🔧 القطعة: "+p+"\n👤 نوع العميل: "+c;
-  document.getElementById("waBtn").href="https://wa.me"+encodeURIComponent(t);
+  document.getElementById("waBtn").href="whatsapp://send?phone=201007676207&text="+encodeURIComponent(t);
 }
 function sel(v){
   document.getElementById("p").value=v;
@@ -129,3 +129,4 @@ function sel(v){
 </script>
 </body>
 </html>
+
