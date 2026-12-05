@@ -98,10 +98,10 @@ footer{background:#0f1410;text-align:center;padding:30px 20px;margin-top:45px;bo
 <section class="section" id="order">
   <div class="order-box">
     <h2 class="section-title" style="margin-bottom:15px">نموذج الطلب المباشر</h2>
-    <div class="fg"><label>نوع وموديل الموبايل</label><input type="text" id="m" placeholder="مثال: Infinix GT 20 Pro أو iPhone 14 Pro Max"></div>
-    <div class="fg"><label>القطعة المطلوبة</label><select id="p"><option>شاشة أصلية</option><option>بطارية</option><option>فلاتة شحن / سوكت</option><option>باغة / ظهر / شاسيه</option><option>قطعة نادرة (استيراد خاص)</option><option>أخرى</option></select></div>
-    <div class="fg"><label>نوع الطلب</label><select id="c"><option>عميل فردي (قطاعي)</option><option>فني صيانة / محل (جملة)</option></select></div>
-    <button onclick="wa()" class="btn btn-green" style="width:100%;font-size:1.1rem">إرسال الطلب على واتساب 💬</button>
+    <div class="fg"><label>نوع وموديل الموبايل</label><input type="text" id="m" oninput="upd()" placeholder="مثال: Infinix GT 20 Pro أو iPhone 14 Pro Max"></div>
+    <div class="fg"><label>القطعة المطلوبة</label><select id="p" onchange="upd()"><option>شاشة أصلية</option><option>بطارية</option><option>فلاتة شحن / سوكت</option><option>باغة / ظهر / شاسيه</option><option>قطعة نادرة (استيراد خاص)</option><option>أخرى</option></select></div>
+    <div class="fg"><label>نوع الطلب</label><select id="c" onchange="upd()"><option>عميل فردي (قطاعي)</option><option>فني صيانة / محل (جملة)</option></select></div>
+    <a id="waBtn" href="https://wa.me" target="_top" class="btn btn-green" style="width:100%;font-size:1.1rem">إرسال الطلب على واتساب 💬</a>
   </div>
 </section>
 
@@ -111,11 +111,21 @@ footer{background:#0f1410;text-align:center;padding:30px 20px;margin-top:45px;bo
   <p style="margin-top:12px;font-size:0.8rem">جميع الحقوق محفوظة © بيبو الخطيب - <span style="font-family:'Orbitron',sans-serif;color:#82bc00">BEBO MASR</span></p>
 </footer>
 
-<a href="https://wa.me" class="wa-float">واتساب مباشر 💬</a>
+<a href="https://wa.me" target="_top" class="wa-float">واتساب مباشر 💬</a>
 
 <script>
-function sel(v){document.getElementById("p").value=v;document.getElementById("order").scrollIntoView({behavior:"smooth"})}
-function wa(){var m=document.getElementById("m").value,p=document.getElementById("p").value,c=document.getElementById("c").value;if(!m.trim()){alert("اكتب موديل الموبايل أولاً");return}var t="السلام عليكم بيبو الخطيب (BEBO MASR)، محتاج استفسر عن قطعة غيار:\n📱 الموديل: "+m+"\n🔧 القطعة: "+p+"\n👤 نوع العميل: "+c;window.location.href="https://wa.me"+encodeURIComponent(t)}
+function upd(){
+  var m=document.getElementById("m").value||"غير محدد";
+  var p=document.getElementById("p").value;
+  var c=document.getElementById("c").value;
+  var t="السلام عليكم بيبو الخطيب (BEBO MASR)، محتاج استفسر عن قطعة غيار:\n📱 الموديل: "+m+"\n🔧 القطعة: "+p+"\n👤 نوع العميل: "+c;
+  document.getElementById("waBtn").href="https://wa.me"+encodeURIComponent(t);
+}
+function sel(v){
+  document.getElementById("p").value=v;
+  upd();
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
 </script>
 </body>
 </html>
